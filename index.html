@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8-Day Calisthenics Fitness Program</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #0f1117; color: #f5f5f5; padding: 16px; line-height: 1.5; }
+    header { text-align: center; margin-bottom: 16px; }
+    h1 { font-size: 1.55rem; margin-bottom: 5px; }
+    .subtitle { color: #b8b8b8; font-size: 0.9rem; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; position: sticky; top: 0; z-index: 10; background: #0f1117; padding: 10px 0; margin-bottom: 12px; }
+    .tabs button { border: 1px solid #343a52; background: #1c2030; color: white; padding: 10px 4px; border-radius: 12px; font-weight: bold; cursor: pointer; }
+    .tabs button.active { background: #4f7cff; border-color: #4f7cff; }
+    .day { display: none; }
+    .day.active { display: block; }
+    .day-title { font-size: 1.25rem; margin: 14px 0; }
+    details { background: #181b27; border: 1px solid #2b3042; border-radius: 16px; margin-bottom: 12px; overflow: hidden; }
+    summary { background: #202536; padding: 14px; font-weight: bold; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    .content { padding: 14px; }
+    .exercise { padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #30364a; }
+    .exercise:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .exercise-name { font-weight: bold; color: white; }
+    .sets { color: #bfc7ff; font-size: 0.95rem; margin-top: 3px; }
+    .cooldown { background: #111827; border: 1px solid #2d3748; border-radius: 16px; padding: 14px; margin: 16px 0 28px; }
+    .cooldown h3 { margin-bottom: 8px; }
+    .cooldown ul { padding-left: 20px; color: #d5d5d5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>8-Day Calisthenics Fitness Program</h1>
+    <p class="subtitle">Calisthenics • Gym-Assisted • Pullup Progression • Fitness</p>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="app"></main>
+
+  <script>
+    const workouts = [
+      {
+        title: "DAY 1 — PUSH STRENGTH",
+        warmup: [
+          "Treadmill Incline Walk — 10-15 min",
+          "Arm Circles — 30 sec each direction",
+          "Band Pull-Aparts — 2 x 15",
+          "Scapular Pushups — 2 x 8",
+          "Incline Pushups — 2 x 8-10",
+          "Light Cable Face Pulls — 1 x 15"
+        ],
+        supersets: [
+          ["Chest + Triceps", ["Incline Pushups / Pushups — 4 x 8-12", "Assisted Dip Machine / Bench Dips — 4 x 8-12"]],
+          ["Chest + Shoulders", ["Machine Chest Press — 4 x 10-12", "Pike Pushups / Pike Holds — 4 x 6-10 or 20-30 sec"]],
+          ["Shoulders + Core", ["Cable Face Pulls — 4 x 12-15", "Dead Bug — 4 x 10 each side"]],
+          ["Fitness", ["Step-Ups — 4 x 10 each leg", "Bike Moderate Pace — 4 x 60 sec"]]
+        ],
+        cooldown: [
+          "Slow Walk — 5-8 min",
+          "Chest Stretch — 45 sec each side",
+          "Triceps Stretch — 45 sec each side",
+          "Shoulder Cross-Body Stretch — 45 sec each side",
+          "Deep Breathing — 1 min"
+        ]
+      },
+      {
+        title: "DAY 2 — PULLUP PROGRESSION",
+        warmup: [
+          "Elliptical — 10-15 min",
+          "Band Pull-Aparts — 2 x 15",
+          "Dead Hang / Assisted Hang — 2 x 10-20 sec",
+          "Scapular Pullups — 2 x 5-8",
+          "Light Lat Pulldown — 1 x 15",
+          "Light Seated Cable Row — 1 x 15"
+        ],
+        supersets: [
+          ["Back + Pullup Skill", ["Assisted Pullups — 4 x 5-8", "Dead Hangs — 4 x 15-30 sec"]],
+          ["Back + Biceps", ["Lat Pulldown — 4 x 10-12", "Dumbbell Curls — 4 x 10-12"]],
+          ["Back + Posture", ["TRX Rows / Inverted Rows — 4 x 8-12", "Cable Face Pulls — 4 x 12-15"]],
+          ["Core", ["Captain's Chair Knee Raises — 4 x 8-12", "Plank — 4 x 30-45 sec"]]
+        ],
+        cooldown: [
+          "Bike — 5-8 min easy pace",
+          "Lat Stretch — 45 sec each side",
+          "Biceps Stretch — 30 sec each side",
+          "Forearm Stretch — 30 sec each side",
+          "Breathing Reset — 1 min"
+        ]
+      },
+      {
+        title: "DAY 3 — LEGS MAINTENANCE + CORE",
+        warmup: [
+          "Bike — 10-15 min",
+          "Hip Circles — 30 sec each direction",
+          "Ankle Circles — 30 sec each side",
+          "Bodyweight Squats — 2 x 12",
+          "Walking Lunges — 1 x 8 each leg",
+          "Glute Bridges — 2 x 12"
+        ],
+        supersets: [
+          ["Upper Legs", ["Bodyweight Squats / Goblet Squats — 4 x 10-15", "Seated / Lying Hamstring Curl — 4 x 10-12"]],
+          ["Legs + Balance", ["Step-Ups — 4 x 8-10 each leg", "Single-Leg Glute Bridges — 4 x 8-10 each leg"]],
+          ["Lower Legs + Abs", ["Standing Calf Raises — 4 x 15-20", "Cable Crunch — 4 x 12-15"]],
+          ["Core + Cardio", ["Side Plank — 4 x 20-35 sec each side", "Treadmill Incline Walk — 4 x 60 sec"]]
+        ],
+        cooldown: [
+          "Easy Bike — 5-8 min",
+          "Quad Stretch — 45 sec each side",
+          "Hamstring Stretch — 45 sec each side",
+          "Calf Stretch — 45 sec each side",
+          "Hip Flexor Stretch — 45 sec each side",
+          "Deep Breathing — 1 min"
+        ]
+      },
+      {
+        title: "DAY 4 — UPPER BODY CONTROL",
+        warmup: [
+          "Fast Walk / Elliptical — 10-15 min",
+          "Arm Circles — 30 sec each direction",
+          "Band Pull-Aparts — 2 x 15",
+          "Wall Slides — 2 x 10",
+          "Incline Pushups — 2 x 8",
+          "Light Lat Pulldown — 1 x 15"
+        ],
+        supersets: [
+          ["Push + Pull", ["Incline Pushups — 4 x 8-12", "Seated Cable Row — 4 x 10-12"]],
+          ["Pullup Support", ["Assisted Pullup Hold at Top — 4 x 8-15 sec", "Negative Pullups — 4 x 3-5"]],
+          ["Shoulders + Core", ["Dumbbell Lateral Raises — 4 x 12-15", "Dead Bug — 4 x 10 each side"]],
+          ["Fitness", ["Step-Ups — 4 x 10 each leg", "Bike / Treadmill Push — 4 x 60 sec"]]
+        ],
+        cooldown: [
+          "Slow Walk — 5-8 min",
+          "Chest Stretch — 45 sec each side",
+          "Lat Stretch — 45 sec each side",
+          "Child's Pose — 60 sec",
+          "Hamstring Stretch — 45 sec each side",
+          "Breathing Reset — 1 min"
+        ]
+      },
+      {
+        title: "DAY 5 — PULL STRENGTH",
+        warmup: [
+          "Row Machine / Elliptical — 10-15 min",
+          "Band Pull-Aparts — 2 x 15",
+          "Band Face Pulls — 2 x 12",
+          "Dead Hang / Assisted Hang — 2 x 10-20 sec",
+          "Light Assisted Pullups — 1 x 5",
+          "Light Cable Row — 1 x 15"
+        ],
+        supersets: [
+          ["Back + Pullup Skill", ["Assisted Pullups — 4 x 5-8", "Scapular Pullups — 4 x 5-8"]],
+          ["Back + Biceps", ["Single-Arm Cable Row — 4 x 10 each side", "Hammer Curls — 4 x 10-12"]],
+          ["Back + Grip", ["Lat Pulldown Slow Eccentric — 4 x 8-10", "Farmer Carries — 4 x 25-40 sec"]],
+          ["Core", ["Hanging Knee Raises / Lying Knee Raises — 4 x 8-12", "Plank — 4 x 30-45 sec"]]
+        ],
+        cooldown: [
+          "Bike — 5-8 min easy pace",
+          "Lat Stretch — 45 sec each side",
+          "Rear Shoulder Stretch — 45 sec each side",
+          "Forearm Stretch — 30 sec each side",
+          "Breathing Reset — 1 min"
+        ]
+      },
+      {
+        title: "DAY 6 — FITNESS CONDITIONING",
+        warmup: [
+          "Treadmill Incline Walk — 12-18 min",
+          "Shoulder Circles — 30 sec each direction",
+          "Hip Circles — 30 sec each direction",
+          "Bodyweight Squats — 2 x 12",
+          "Incline Pushups — 2 x 8",
+          "Band Rows — 2 x 12"
+        ],
+        supersets: [
+          ["Push + Pull", ["Incline Pushups / Pushups — 4 x 8-12", "TRX Rows / Inverted Rows — 4 x 8-12"]],
+          ["Leg Maintenance + Core", ["Goblet Squats Light — 4 x 10-12", "Cable Crunch — 4 x 12-15"]],
+          ["Shoulders + Posture", ["Machine Shoulder Press Light — 4 x 10-12", "Cable Face Pulls — 4 x 12-15"]],
+          ["Cardio", ["Bike Moderate Push — 4 x 60 sec", "Treadmill Fast Walk — 4 x 60 sec"]]
+        ],
+        cooldown: [
+          "Slow Walk — 5-8 min",
+          "Chest Stretch — 45 sec each side",
+          "Lat Stretch — 45 sec each side",
+          "Quad Stretch — 45 sec each side",
+          "Calf Stretch — 45 sec each side",
+          "Deep Breathing — 1 min"
+        ]
+      },
+      {
+        title: "DAY 7 — PUSH + CORE",
+        warmup: [
+          "Bike / Elliptical — 10-15 min",
+          "Arm Circles — 30 sec each direction",
+          "Band Pull-Aparts — 2 x 15",
+          "Scapular Pushups — 2 x 8",
+          "Incline Pushups — 2 x 8-10",
+          "Light Rope Pushdowns — 1 x 15"
+        ],
+        supersets: [
+          ["Chest + Triceps", ["Pushups / Incline Pushups — 4 x 8-12", "Bench Dips / Assisted Dips — 4 x 8-12"]],
+          ["Shoulders + Core", ["Pike Pushups / Machine Shoulder Press — 4 x 8-12", "Plank Shoulder Taps — 4 x 10 each side"]],
+          ["Chest + Abs", ["Cable Chest Fly Light — 4 x 12-15", "Captain's Chair Knee Raises — 4 x 8-12"]],
+          ["Fitness", ["Step-Ups — 4 x 10 each leg", "Elliptical Moderate Push — 4 x 60 sec"]]
+        ],
+        cooldown: [
+          "Slow Walk — 5-8 min",
+          "Chest Stretch — 45 sec each side",
+          "Triceps Stretch — 45 sec each side",
+          "Shoulder Stretch — 45 sec each side",
+          "Controlled Breathing — 1 min"
+        ]
+      },
+      {
+        title: "DAY 8 — CALISTHENICS PRACTICE",
+        warmup: [
+          "Fast Walk / Bike — 12-18 min",
+          "Band Pull-Aparts — 2 x 15",
+          "Dead Hang / Assisted Hang — 2 x 10-20 sec",
+          "Scapular Pullups — 2 x 5-8",
+          "Incline Pushups — 2 x 8-10",
+          "Bodyweight Squats — 2 x 12"
+        ],
+        supersets: [
+          ["Pullup Practice", ["Assisted Pullups — 4 x 5-8", "Negative Pullups — 4 x 3-5"]],
+          ["Push + Pull", ["Incline Pushups / Pushups — 4 x 8-12", "TRX Rows / Inverted Rows — 4 x 8-12"]],
+          ["Core", ["Captain's Chair Knee Raises — 4 x 8-12", "Side Plank — 4 x 20-35 sec each side"]],
+          ["Leg Maintenance", ["Step-Ups — 4 x 8-10 each leg", "Standing Calf Raises — 4 x 15-20"]],
+          ["Fitness Finish", ["Treadmill Incline Walk — 4 x 60 sec", "Bike Moderate Pace — 4 x 60 sec"]]
+        ],
+        cooldown: [
+          "Slow Walk — 5-8 min",
+          "Lat Stretch — 45 sec each side",
+          "Chest Stretch — 45 sec each side",
+          "Quad Stretch — 45 sec each side",
+          "Hamstring Stretch — 45 sec each side",
+          "Deep Breathing — 1-2 min"
+        ]
+      }
+    ];
+
+    const tabs = document.getElementById("tabs");
+    const app = document.getElementById("app");
+
+    workouts.forEach((workout, index) => {
+      const button = document.createElement("button");
+      button.textContent = "Day " + (index + 1);
+      if (index === 0) button.classList.add("active");
+      button.onclick = () => showDay(index);
+      tabs.appendChild(button);
+
+      const section = document.createElement("section");
+      section.className = "day" + (index === 0 ? " active" : "");
+
+      section.innerHTML = `
+        <h2 class="day-title">${workout.title}</h2>
+
+        <div class="cooldown">
+          <h3>Warmup</h3>
+          <ul>${workout.warmup.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+
+        ${workout.supersets.map((superset, supersetIndex) => `
+          <details>
+            <summary>Superset ${supersetIndex + 1} — ${superset[0]}</summary>
+            <div class="content">
+              ${superset[1].map(exercise => {
+                const parts = exercise.split(" — ");
+                return `
+                  <div class="exercise">
+                    <div class="exercise-name">${parts[0]}</div>
+                    <div class="sets">${parts[1] || ""}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </details>
+        `).join("")}
+
+        <div class="cooldown">
+          <h3>Cooldown</h3>
+          <ul>${workout.cooldown.map(item => `<li>${item}</li>`).join("")}</ul>
+        </div>
+      `;
+
+      app.appendChild(section);
+    });
+
+    function showDay(index) {
+      document.querySelectorAll(".day").forEach((day, i) => {
+        day.classList.toggle("active", i === index);
+      });
+
+      document.querySelectorAll(".tabs button").forEach((button, i) => {
+        button.classList.toggle("active", i === index);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
